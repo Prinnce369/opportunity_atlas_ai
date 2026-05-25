@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpportunityAtlas AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-nav">
+    <a href="#overview" class="brand">
+      <span class="brand-mark">OA</span>
+      <span>OpportunityAtls AI</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#overview">Overview</a>
+      <a href="#globalMap">Atlas</a>
+      <a href="#companies">Signals</a>
+      <a href="#matchEngine">Match</a>
+      <a href="#compare">Compare</a>
+      <a href="#strategy">Strategy</a>
+    </nav>
+    <a href="#matchEngine" class="nav-cta">Begin Scan</a>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow">Global Career Observatory</p>
+        <h1>Opportunity AI</h1>
+        <p class="hero-kicker">See where your future is hiding.</p>
+        <p class="hero-subtitle">A living AI atlas that turns your skills into company targets, city signals, proof-of-work projects, recruiter pitches, and a practical career path.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#matchEngine">Run My Signal Scan</a>
+          <a class="secondary-button" href="#globalMap">Explore the Living Atlas</a>
+        </div>
+        <div class="hero-chips" aria-label="Product strengths">
+          <span>Global company graph</span>
+          <span>Skill-gap intelligence</span>
+          <span>Proof-of-work pathways</span>
+          <span>Career constellation map</span>
+          <span>Recruiter pitch generator</span>
+        </div>
+      </div>
+      <aside class="hero-preview" aria-label="Intelligence preview">
+        <div class="preview-header">
+          <span>Living observatory</span>
+          <strong>See where your future is hiding.</strong>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span>Skills</span>
+          <span>City</span>
+          <span>Company</span>
+          <span>Project</span>
+          <span>Pitch</span>
+        </div>
+        <div class="preview-grid">
+          <article><strong>150+</strong><span>Companies mapped</span></article>
+          <article><strong>25+</strong><span>Industries</span></article>
+          <article><strong>7</strong><span>Global regions</span></article>
+          <article><strong>400+</strong><span>Opportunity signals</span></article>
+        </div>
+        <div class="preview-signal">
+          <div>
+            <span>Best company match</span>
+            <strong>Shopify / Front-End Developer / E-commerce Analytics Dashboard</strong>
+          </div>
+          <b>92</b>
+        </div>
+        <div class="preview-companies">
+          <span>Top companies</span>
+          <strong>Shopify</strong>
+          <strong>Google</strong>
+          <strong>OpenAI</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="two-column" id="matchEngine">
+      <section class="panel scan-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Hidden Signal Scanner</p>
+            <h2>Run your signal scan</h2>
+          </div>
+          <span class="section-chip">Private demo profile</span>
+        </div>
+        <label for="skillsInput">Your skills</label>
+        <textarea id="skillsInput" placeholder="HTML, CSS, JavaScript, React, Figma, UX Research, Accessibility, APIs, communication"></textarea>
+        <div class="button-row">
+          <button id="analyzeButton" class="primary-button">Run Signal Scan</button>
+          <button id="clearSavedButton" class="ghost-button">Reset Passport</button>
+        </div>
+        <div id="matchResults" class="match-results">
+          <p class="empty-state">Enter skills to reveal your best companies, strongest city signals, skill gaps, proof-of-work path, and recruiter pitch.</p>
+        </div>
+      </section>
+
+      <section class="panel filter-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Filters</p>
+            <h2>Company Signal Filters</h2>
+          </div>
+          <button id="resetFiltersButton" class="ghost-button">Reset</button>
+        </div>
+        <div class="filter-grid">
+          <label>Company tier<select id="tierFilter"></select></label>
+          <label>Region<select id="regionFilter"></select></label>
+          <label>Industry<select id="industryFilter"></select></label>
+          <label>Role type<select id="roleFilter"></select></label>
+          <label>Hiring difficulty<select id="difficultyFilter"></select></label>
+          <label>Salary range<select id="salaryFilter"></select></label>
+          <label>Skill category<select id="skillFilter"></select></label>
+          <label class="toggle-filter"><input type="checkbox" id="studentFilter"> Student friendly</label>
+          <label class="toggle-filter"><input type="checkbox" id="remoteFilter"> Remote friendly</label>
+        </div>
+      </section>
+    </section>
+
+    <section class="map-layout" id="globalMap">
+      <section class="panel map-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The Living Atlas</p>
+            <h2>Explore cities, companies, remote hubs, and career signals.</h2>
+            <p>Click any signal for a preview. Open the full report when you want the deeper strategy.</p>
+          </div>
+          <button id="favoriteCityButton" class="secondary-button">Save City</button>
+        </div>
+        <div class="map-summary-grid">
+          <article><strong id="mapCitiesCount">186</strong><span>Opportunity Cities</span></article>
+          <article><strong id="mapCompaniesCount">420</strong><span>Company Signals</span></article>
+          <article><strong id="mapRemoteCount">34</strong><span>Remote Hubs</span></article>
+          <article><strong id="mapStudentCount">52</strong><span>Student Zones</span></article>
+          <article><strong>7</strong><span>Global Regions</span></article>
+          <article><strong>25+</strong><span>Industries</span></article>
+        </div>
+        <div class="map-command-bar">
+          <div class="map-layer-controls" aria-label="Map layers">
+            <label><input type="checkbox" data-map-layer="cities" checked> Cities</label>
+            <label><input type="checkbox" data-map-layer="companies" checked> Companies</label>
+            <label><input type="checkbox" data-map-layer="heatmap" checked> Heatmap</label>
+            <label><input type="checkbox" data-map-layer="hotspots" checked> Hotspots</label>
+            <label><input type="checkbox" data-map-layer="remote" checked> Remote hubs</label>
+            <label><input type="checkbox" data-map-layer="featured" checked> Featured</label>
+            <label><input type="checkbox" data-map-layer="student" checked> Student zones</label>
+          </div>
+          <label class="density-control">Map density
+            <select id="mapDensity">
+              <option>Calm</option>
+              <option selected>Standard</option>
+              <option>Dense</option>
+              <option>Mastermind</option>
+            </select>
+          </label>
+        </div>
+        <div class="map-stage">
+          <div id="map"></div>
+          <aside id="signalPreview" class="signal-preview" aria-live="polite"></aside>
+        </div>
+        <div class="map-footer">
+          <div class="map-legend" aria-label="Map legend">
+            <span><i class="legend-city"></i>Opportunity Cities</span>
+            <span><i class="legend-company"></i>Company HQs</span>
+            <span><i class="legend-featured"></i>Featured Companies</span>
+            <span><i class="legend-remote"></i>Remote Hubs</span>
+            <span><i class="legend-student"></i>Student-Friendly</span>
+            <span><i class="legend-hotspot"></i>Industry Hotspots</span>
+          </div>
+          <div class="hotspot-list" id="hotspotList" aria-label="Top opportunity hotspots"></div>
+        </div>
+      </section>
+
+      <aside class="panel city-panel">
+        <div class="city-top">
+          <div>
+            <p class="eyebrow">Selected City</p>
+            <h2 id="cityName">Toronto</h2>
+            <span id="cityRegion">North America</span>
+          </div>
+          <button id="cityModalButton" class="score-button"><strong id="cityScore">91</strong><span>Open</span></button>
+        </div>
+        <div class="stat-grid compact">
+          <div><span>Salary</span><strong id="citySalary">$78k-$135k CAD</strong></div>
+          <div><span>Student access</span><strong id="cityStudent">Very High</strong></div>
+          <div><span>Remote</span><strong id="cityRemote">Strong</strong></div>
+          <div><span>Accessibility</span><strong id="cityAccess">High</strong></div>
+        </div>
+        <div class="mini-section">
+          <h3>Top industries</h3>
+          <div id="cityIndustries" class="tag-row"></div>
+        </div>
+        <div class="mini-section">
+          <h3>Top companies</h3>
+          <div id="cityCompanies" class="tag-row"></div>
+        </div>
+        <div class="mini-section">
+          <h3>Best roles</h3>
+          <ul id="cityRoles"></ul>
+        </div>
+        <div class="callout">
+          <h3>Recommended portfolio project</h3>
+          <p id="cityProject"></p>
+        </div>
+        <div class="callout">
+          <h3>Career strategy</h3>
+          <p id="cityStrategy"></p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="company-section" id="companies">
+      <div class="section-head hero-head">
+        <div>
+          <p class="eyebrow">Company Signal Library</p>
+          <h2>Find realistic companies to target, not just famous logos.</h2>
+          <p>Scan company signals, student fit, proof-of-work score, role fit, portfolio projects, and recruiter-ready positioning across a global dataset.</p>
+        </div>
+        <div id="resultCount" class="result-pill">0 companies</div>
+      </div>
+      <div class="insight-strip">
+        <article><strong>Signal-first</strong><span>Cards surface fit, proof, role, and project before details.</span></article>
+        <article><strong>Proof-driven</strong><span>Every company includes a portfolio project and recruiter pitch.</span></article>
+        <article><strong>Map-aware</strong><span>View companies on the atlas before opening the full report.</span></article>
+      </div>
+      <div id="companyGrid" class="company-grid"></div>
+    </section>
+
+    <section class="split-section" id="compare">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Where to Aim First</p>
+            <h2>Company Difficulty Ladder</h2>
+          </div>
+        </div>
+        <div id="difficultyLadder" class="ladder-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Compare</p>
+            <h2>Compare Up to 3</h2>
+          </div>
+        </div>
+        <div class="compare-controls">
+          <select id="compareType">
+            <option value="company">Companies</option>
+            <option value="city">Cities</option>
+          </select>
+          <select id="compareSelect"></select>
+          <button id="addCompareButton" class="primary-button">Add</button>
+        </div>
+        <div id="comparisonGrid" class="comparison-grid"></div>
+      </section>
+    </section>
+
+    <section class="strategy-grid" id="strategy">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Strategy</p>
+            <h2>Personalized Career Strategy</h2>
+          </div>
+          <button id="strategyButton" class="primary-button">Generate Strategy</button>
+        </div>
+        <div id="strategyOutput" class="strategy-output">
+          <p class="empty-state">Generate a sample career strategy from your selected city, company, role track, and skills.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Execution</p>
+            <h2>30-Day Career Plan</h2>
+          </div>
+          <div class="button-row">
+            <button id="attackPlanButton" class="secondary-button">Generate 30-Day Plan</button>
+            <button id="copyPlanButton" class="ghost-button">Copy Plan</button>
+          </div>
+        </div>
+        <div id="attackPlanGrid" class="week-grid">
+          <p class="empty-state">Generate a 4-week plan specific to the selected company, city, role, and skill gaps.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="charts-grid">
+      <div class="panel chart-card"><p class="eyebrow">Skills</p><h2>Global Skill Demand</h2><div class="chart-wrap"><canvas id="skillDemandChart"></canvas></div></div>
+      <div class="panel chart-card"><p class="eyebrow">Industries</p><h2>Industry Distribution</h2><div class="chart-wrap"><canvas id="industryChart"></canvas></div></div>
+      <div class="panel chart-card"><p class="eyebrow">Tiers</p><h2>Company Tier Distribution</h2><div class="chart-wrap"><canvas id="tierChart"></canvas></div></div>
+      <div class="panel chart-card"><p class="eyebrow">Fit</p><h2>Selected Company Radar</h2><div class="chart-wrap"><canvas id="fitRadarChart"></canvas></div></div>
+    </section>
+
+    <section class="reports-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured Intelligence Reports</p>
+          <h2>Portfolio projects recruiters can understand quickly.</h2>
+        </div>
+      </div>
+      <div id="reportsGrid" class="reports-grid"></div>
+    </section>
+
+    <section class="panel saved-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Passport Vault</p>
+          <h2>Saved target companies</h2>
+        </div>
+      </div>
+      <div id="savedCompaniesGrid" class="saved-grid">
+        <p class="empty-state">Save companies from the signal library to build a focused target list.</p>
+      </div>
+    </section>
+
+    <section class="advanced-grid">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Opportunity Radar</p>
+            <h2>Your strongest signals</h2>
+          </div>
+          <button id="radarButton" class="primary-button">Refresh Radar</button>
+        </div>
+        <div id="opportunityRadar" class="radar-card"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Recruiter Lens</p>
+            <h2>How a recruiter might read your profile</h2>
+          </div>
+          <button id="pitchButton" class="secondary-button">Generate Recruiter Lens</button>
+        </div>
+        <div id="pitchOutput" class="pitch-card">
+          <p class="empty-state">Generate practical feedback on what looks strong, what proof is missing, and what to say in a recruiter conversation.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel" id="proofLab">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Proof-of-Work Lab</p>
+          <h2>Turn the selected company into a portfolio blueprint.</h2>
+          <p>Generate the project objective, features, README title, Handshake description, demo script, and recruiter value.</p>
+        </div>
+        <button id="proofLabButton" class="primary-button">Generate Proof Lab</button>
+      </div>
+      <div id="proofLabOutput" class="proof-lab-output">
+        <p class="empty-state">Choose a company or run the signal scan to generate a proof-of-work blueprint.</p>
+      </div>
+    </section>
+
+    <section class="advanced-grid">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Company Passport</p>
+            <h2>Your personal shortlist</h2>
+          </div>
+        </div>
+        <div id="companyPassport" class="passport-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+          <p class="eyebrow">Path of Ascent</p>
+          <h2>Student career roadmap</h2>
+          </div>
+          <button id="pathwayButton" class="primary-button">Build Path of Ascent</button>
+        </div>
+        <div class="pathway-controls">
+          <label>Target role<select id="pathwayRole"></select></label>
+          <label>Target tier<select id="pathwayTier"></select></label>
+          <label>Current level<select id="pathwayLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+          <label>Preferred region<select id="pathwayRegion"></select></label>
+        </div>
+        <div id="pathwayOutput" class="pathway-output"></div>
+      </section>
+    </section>
+
+    <section class="panel" id="constellations">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Career Constellations</p>
+          <h2>Turn a career goal into a visible path.</h2>
+          <p>Connect current skills to the next skill, project, target company, pitch, and 30-day plan.</p>
+        </div>
+        <button id="constellationButton" class="primary-button">Draw Constellation</button>
+      </div>
+      <div class="constellation-controls">
+        <label>Target role<select id="constellationRole"></select></label>
+        <label>Company tier<select id="constellationTier"></select></label>
+        <label>Preferred region<select id="constellationRegion"></select></label>
+        <label>Dream company<select id="constellationCompany"></select></label>
+      </div>
+      <div id="constellationOutput" class="constellation-output"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Regional Signal Index</p>
+          <h2>Regional opportunity signals</h2>
+        </div>
+      </div>
+      <div id="heatIndexGrid" class="heat-grid"></div>
+    </section>
+
+    <section class="panel" id="snapshot">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Future Candidate Snapshot</p>
+          <h2>A shareable summary of your current trajectory</h2>
+        </div>
+        <button id="snapshotButton" class="secondary-button">Generate Future Candidate Snapshot</button>
+      </div>
+      <div id="snapshotOutput" class="snapshot-card">
+        <p class="empty-state">Generate a polished candidate snapshot after scanning your skills.</p>
+      </div>
+    </section>
+
+    <section class="product-grid" id="builtLikeProduct">
+      <section class="panel founder-panel">
+        <p class="eyebrow">Why this matters</p>
+        <h2>Built like a real product for students who need proof, not guesswork.</h2>
+        <p>OpportunityAtlas AI turns scattered career research into a cinematic decision system: where to aim, what to build, which skills to close, and how to explain the work to recruiters.</p>
+        <div class="founder-points">
+          <span>For Students</span>
+          <span>For Career Centers</span>
+          <span>For Employers</span>
+          <span>For Bootcamps and Colleges</span>
+        </div>
+      </section>
+      <section class="panel trust-panel">
+        <p class="eyebrow">How the Intelligence Works</p>
+        <h2>Sample intelligence, transparent scoring.</h2>
+        <div class="trust-list">
+          <article><strong>Skill matching</strong><span>Compares entered skills with required company skill signals.</span></article>
+          <article><strong>Opportunity signals</strong><span>Combines hiring momentum, student fit, salaries, and remote friendliness.</span></article>
+          <article><strong>Proof-of-work scoring</strong><span>Ranks how strongly a project proves role readiness.</span></article>
+          <article><strong>Career pathways</strong><span>Generates practical next steps from skill gaps and target companies.</span></article>
+        </div>
+        <p class="data-note">OpportunityAtlas AI currently uses sample market intelligence data for demonstration and portfolio purposes. It does not guarantee job outcomes and should be validated with real job postings before applying.</p>
+      </section>
+    </section>
+
+    <section class="panel pricing-panel" id="pricing">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Built Like a Real Product</p>
+          <h2>Commercial paths for a career intelligence platform.</h2>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <article><span>Free Student Preview</span><strong>$0</strong><p>Explore companies, map signals, and starter portfolio recommendations.</p></article>
+        <article><span>Pro Career Passport</span><strong>$8/mo</strong><p>Saved targets, advanced pathways, pitch templates, and shareable snapshots.</p></article>
+        <article><span>Campus Intelligence</span><strong>Custom</strong><p>Career-center dashboards for regions, industries, and student readiness.</p></article>
+        <article><span>Employer Signal Dashboard</span><strong>Custom</strong><p>Early-career talent insights, project signals, and student outreach workflows.</p></article>
+      </div>
+      <form id="waitlistForm" class="waitlist-form">
+        <label for="waitlistEmail">Join the early access list</label>
+        <input id="waitlistName" type="text" placeholder="Your name" aria-label="Your name" required>
+        <input id="waitlistEmail" type="email" placeholder="student@example.com" aria-label="Email address" required>
+        <select id="waitlistRole" aria-label="Your role">
+          <option>Student</option>
+          <option>Career Center</option>
+          <option>Employer</option>
+          <option>Mentor</option>
+        </select>
+        <input id="waitlistGoal" type="text" placeholder="Career goal" aria-label="Career goal">
+        <button class="primary-button" type="submit">Join Waitlist</button>
+        <p id="waitlistMessage" class="modal-feedback"></p>
+      </form>
+    </section>
+
+    <p class="disclaimer">OpportunityAtlas AI uses sample market intelligence data for demonstration and portfolio purposes. It is designed to show how AI-assisted career exploration could work. It does not guarantee job outcomes.</p>
+  </main>
+
+  <div id="detailModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" aria-label="Close detail view">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="commandPalette" class="command-palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="command-panel">
+      <label for="commandSearch">Command</label>
+      <input id="commandSearch" type="search" placeholder="Search actions or jump to a section">
+      <div id="commandList" class="command-list"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
